@@ -34,14 +34,10 @@ const _: () = {
     /// Pin-projections of [`Foo`]
     #[allow(dead_code, non_snake_case, explicit_outlives_requirements)]
     #[doc(hidden)]
-    struct __ProjectionLt<
-        '__this,
-        'a,
+    struct __ProjectionLt<'__this, 'a, 'b, T, const SIZE: usize = 0>
+    where
         'b: 'a,
         T: Bar<'b> + ?Sized + 'a,
-        const SIZE: usize = 0,
-    >
-    where
         T: Bar<'a, 1>,
     {
         array: &'__this mut [u8; 1024 * 1024],
@@ -53,14 +49,10 @@ const _: () = {
     }
     #[allow(dead_code, non_snake_case, explicit_outlives_requirements)]
     #[doc(hidden)]
-    struct __ProjectionRef<
-        '__this,
-        'a,
+    struct __ProjectionRef<'__this, 'a, 'b, T, const SIZE: usize = 0>
+    where
         'b: 'a,
         T: Bar<'b> + ?Sized + 'a,
-        const SIZE: usize = 0,
-    >
-    where
         T: Bar<'a, 1>,
     {
         array: &'__this [u8; 1024 * 1024],
@@ -137,8 +129,10 @@ const _: () = {
     }
     #[doc(hidden)]
     #[allow(non_snake_case, explicit_outlives_requirements)]
-    struct __PinDataLt<'a, 'b: 'a, T: Bar<'b> + ?Sized + 'a, const SIZE: usize = 0>
+    struct __PinDataLt<'a, 'b, T, const SIZE: usize = 0>
     where
+        'b: 'a,
+        T: Bar<'b> + ?Sized + 'a,
         T: Bar<'a, 1>,
     {
         array: ::pin_init::__internal::PhantomInvariant<[u8; 1024 * 1024]>,
@@ -146,29 +140,30 @@ const _: () = {
         _pin: ::pin_init::__internal::PhantomInvariant<PhantomPinned>,
         __pin_phantom: ::core::marker::PhantomData<Foo<'a, 'b, T, SIZE>>,
     }
-    impl<'a, 'b: 'a, T: Bar<'b> + ?Sized + 'a, const SIZE: usize> ::core::clone::Clone
+    impl<'a, 'b, T, const SIZE: usize> ::core::clone::Clone
     for __PinDataLt<'a, 'b, T, SIZE>
     where
+        'b: 'a,
+        T: Bar<'b> + ?Sized + 'a,
         T: Bar<'a, 1>,
     {
         fn clone(&self) -> Self {
             *self
         }
     }
-    impl<'a, 'b: 'a, T: Bar<'b> + ?Sized + 'a, const SIZE: usize> ::core::marker::Copy
+    impl<'a, 'b, T, const SIZE: usize> ::core::marker::Copy
     for __PinDataLt<'a, 'b, T, SIZE>
     where
+        'b: 'a,
+        T: Bar<'b> + ?Sized + 'a,
         T: Bar<'a, 1>,
     {}
     #[allow(dead_code)]
     #[expect(clippy::missing_safety_doc)]
-    impl<
-        'a,
+    impl<'a, 'b, T, const SIZE: usize> __PinDataLt<'a, 'b, T, SIZE>
+    where
         'b: 'a,
         T: Bar<'b> + ?Sized + 'a,
-        const SIZE: usize,
-    > __PinDataLt<'a, 'b, T, SIZE>
-    where
         T: Bar<'a, 1>,
     {
         /// # Safety
