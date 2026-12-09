@@ -14,20 +14,24 @@ const _: () = {
     /// Pin-projections of [`Foo`]
     #[allow(dead_code, non_snake_case, explicit_outlives_requirements)]
     #[doc(hidden)]
-    struct __ProjectionLt<'__this, 'a, T: Copy, const N: usize>(
+    struct __ProjectionLt<'__this, 'a, T, const N: usize>(
         &'__this mut &'a mut [T; N],
         ::core::pin::Pin<&'__this mut PhantomPinned>,
         &'__this mut usize,
         ::core::marker::PhantomData<&'__this mut Foo<'a, T, N>>,
-    );
+    )
+    where
+        T: Copy;
     #[allow(dead_code, non_snake_case, explicit_outlives_requirements)]
     #[doc(hidden)]
-    struct __ProjectionRef<'__this, 'a, T: Copy, const N: usize>(
+    struct __ProjectionRef<'__this, 'a, T, const N: usize>(
         &'__this &'a mut [T; N],
         ::core::pin::Pin<&'__this PhantomPinned>,
         &'__this usize,
         ::core::marker::PhantomData<&'__this Foo<'a, T, N>>,
-    );
+    )
+    where
+        T: Copy;
     impl<'a, T: Copy, const N: usize> Foo<'a, T, N> {
         /// Pin-projects all fields of `Self`.
         ///
@@ -98,21 +102,33 @@ const _: () = {
     }
     #[doc(hidden)]
     #[allow(non_snake_case, explicit_outlives_requirements)]
-    struct __PinDataLt<'a, T: Copy, const N: usize> {
+    struct __PinDataLt<'a, T, const N: usize>
+    where
+        T: Copy,
+    {
         _0: ::pin_init::__internal::PhantomInvariant<&'a mut [T; N]>,
         _1: ::pin_init::__internal::PhantomInvariant<PhantomPinned>,
         _2: ::pin_init::__internal::PhantomInvariant<usize>,
         __pin_phantom: ::core::marker::PhantomData<Foo<'a, T, N>>,
     }
-    impl<'a, T: Copy, const N: usize> ::core::clone::Clone for __PinDataLt<'a, T, N> {
+    impl<'a, T, const N: usize> ::core::clone::Clone for __PinDataLt<'a, T, N>
+    where
+        T: Copy,
+    {
         fn clone(&self) -> Self {
             *self
         }
     }
-    impl<'a, T: Copy, const N: usize> ::core::marker::Copy for __PinDataLt<'a, T, N> {}
+    impl<'a, T, const N: usize> ::core::marker::Copy for __PinDataLt<'a, T, N>
+    where
+        T: Copy,
+    {}
     #[allow(dead_code)]
     #[expect(clippy::missing_safety_doc)]
-    impl<'a, T: Copy, const N: usize> __PinDataLt<'a, T, N> {
+    impl<'a, T, const N: usize> __PinDataLt<'a, T, N>
+    where
+        T: Copy,
+    {
         /// # Safety
         ///
         /// - `slot` is valid and properly aligned.
