@@ -40,7 +40,6 @@ serde = { version = "1.0", features = ["derive"] }
 
 [lints.rust]
 stable_features = "allow"
-unused_features = "allow"
 non_ascii_idents = "deny"
 unexpected_cfgs = { level = "warn", check-cfg = [
     'cfg(UI_TESTS)',
