@@ -332,6 +332,8 @@ fn expand(
     mut struct_: ItemStruct,
     dcx: &mut DiagCtxt,
 ) -> Result<TokenStream, ErrorGuaranteed> {
+    reject_packed(dcx, &mut struct_.attrs);
+
     // The generics might contain the `Self` type. Since this macro will define a new type with the
     // same generics and bounds, this poses a problem: `Self` will refer to the new type as opposed
     // to this struct definition. Therefore we have to replace `Self` with the concrete name.
@@ -801,6 +803,32 @@ fn is_phantom_pinned(ty: &Type) -> bool {
         }
         _ => false,
     }
+}
+
+/// Report an error if `#[repr(...)]` contains `packed`.
+///
+/// The compiler may move fields of packed structs in order to drop them, even if they happen to be
+/// sufficiently aligned. This violates the pinning guarantees.
+fn reject_packed(dcx: &mut DiagCtxt, attrs: &mut Vec<Attribute>) {
+    attrs.retain(|attr| {
+        if !attr.path().is_ident("repr") {
+            return true;
+        }
+
+        // Let Rust compiler report malformed `repr`s instead.
+        let Ok(reprs) = attr.parse_args_with(Punctuated::<Meta, Token![,]>::parse_terminated)
+        else {
+            return true;
+        };
+
+        let Some(packed) = reprs.iter().find(|r| r.path().is_ident("packed")) else {
+            return true;
+        };
+
+        // Remove the attribute to avoid additional errors on unaligned fields.
+        dcx.error(packed, "`#[pin_data]` does not support packed structs");
+        false
+    });
 }
 
 struct ExistLt {
