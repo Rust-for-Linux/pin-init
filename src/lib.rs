@@ -314,6 +314,14 @@ pub use alloc::InPlaceInit;
 /// macro, and change your `Drop` implementation to `PinnedDrop` annotated with
 /// `#[`[`macro@pinned_drop`]`]`, since dropping pinned values requires extra care.
 ///
+/// `#[repr(packed)]` structs are not supported, since the compiler may move their fields in order
+/// to drop them. See the [`pin` module documentation] for details. To store unaligned fields, wrap
+/// them in a type such as [`zerocopy::Unalign`] instead.
+///
+/// [`pin` module documentation]:
+///     https://doc.rust-lang.org/std/pin/index.html#implementing-drop-for-types-with-address-sensitive-states
+/// [`zerocopy::Unalign`]: https://docs.rs/zerocopy/latest/zerocopy/struct.Unalign.html
+///
 /// # Examples
 ///
 /// ```

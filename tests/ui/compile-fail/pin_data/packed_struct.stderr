@@ -1,0 +1,23 @@
+error: `#[pin_data]` does not support packed structs
+ --> tests/ui/compile-fail/pin_data/packed_struct.rs:6:11
+  |
+6 | #[repr(C, packed)]
+  |           ^^^^^^
+
+error: `#[pin_data]` does not support packed structs
+  --> tests/ui/compile-fail/pin_data/packed_struct.rs:13:8
+   |
+13 | #[repr(packed(1))]
+   |        ^^^^^^^^^
+
+error: `#[pin_data]` does not support packed structs
+  --> tests/ui/compile-fail/pin_data/packed_struct.rs:19:8
+   |
+19 | #[repr(packed)]
+   |        ^^^^^^
+
+error: `#[pin_data]` does not support packed structs
+  --> tests/ui/compile-fail/pin_data/packed_struct.rs:29:27
+   |
+29 | #[cfg_attr(all(), repr(C, packed))]
+   |                           ^^^^^^
